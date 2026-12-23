@@ -9,7 +9,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:140px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
@@ -288,7 +288,7 @@ legend{font-size:13.5px;font-weight:700;margin-bottom:8px}
 .slip{position:static}
 }
 @media(max-width:760px){
-html{scroll-padding-top:120px}
+html{scroll-padding-top:16px}
 .top-row{flex-wrap:wrap;gap:10px}
 .brand img{width:44px;height:44px}
 .search{order:3;flex:1 1 100%;max-width:none}
