@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ford Sevillano Repuestos</title>
+<meta name="claude:search" content="Prototipo de tienda online de repuestos automotores de un concesionario Ford en Tierra del Fuego. El cliente elige su vehículo, busca y filtra repuestos, ve stock por sucursal, arma un carrito y envía el pedido por WhatsApp. Estética azul profundo con ilustración de una camioneta entre montañas, estilo e-commerce de autopartes.">
+<link rel="icon" href="assets/favicon.png?v=20261210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261211d">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+
+<div class="announce">Pedí online y retirá en Río Grande o Ushuaia · Envíos al continente cotizados · Atención por WhatsApp</div>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#inicio" aria-label="Ford Sevillano Repuestos, inicio"><img src="assets/logo.webp?v=20261210" alt="" width="56" height="56"></a>
+    <form class="search" id="searchForm" role="search">
+      <label for="q" class="sr">Buscar</label>
+      <input id="q" name="q" type="search" placeholder="Buscar (palabras clave, código, etc.)" autocomplete="off">
+      <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    </form>
+    <a class="cart-btn" href="#carrito" aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h18l-2 10H5z"/><path d="M8 9l4-5 4 5"/><path d="M9 13v3M12 13v3M15 13v3"/></svg><span class="badge" id="cartBadge">0</span></a>
+    <button type="button" class="contact-btn" data-wa="general">Contactanos<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg></button>
+    <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="cats" aria-label="Categorías">
+    <div class="wrap cats-row" id="groupNav"></div>
+  </nav>
+  <div class="drawer" id="drawer" hidden></div>
+</header>
+
+<main id="main">
+
+<!-- ============ INICIO ============ -->
+<section class="view" id="v-inicio" data-view="inicio">
+  <section class="promo" aria-roledescription="carrusel" aria-label="Promociones">
+    <div class="promo-track" id="promoTrack" tabindex="0"></div>
+    <div class="promo-dots" id="promoDots"></div>
+  </section>
+
+  <section class="finder" aria-labelledby="pickerTitle">
+    <h2 id="pickerTitle">Elegí tu vehículo</h2>
+    <div class="ftabs" role="tablist">
+      <button type="button" role="tab" id="tabModel" aria-selected="true" aria-controls="picker">Modelo</button>
+      <button type="button" role="tab" id="tabSearch" aria-selected="false" aria-controls="codeForm">Buscar</button>
+    </div>
+    <form class="picker wrap" id="picker" role="tabpanel" aria-labelledby="tabModel">
+      <label class="sr" for="pBrand">Marca</label><select id="pBrand"></select>
+      <label class="sr" for="pModel">Modelo</label><select id="pModel" disabled></select>
+      <label class="sr" for="pYear">Año</label><select id="pYear" disabled></select>
+      <label class="sr" for="pVersion">Versión</label><select id="pVersion" disabled></select>
+      <button type="submit" class="btn-navy">Buscar</button>
+      <button type="button" class="btn-line" id="pClear">Eliminar vehículo</button>
+    </form>
+    <form class="codeform wrap" id="codeForm" role="tabpanel" aria-labelledby="tabSearch" hidden>
+      <label class="sr" for="cq">Nombre o código</label>
+      <input id="cq" type="search" placeholder="Nombre del producto o código (ej. BJ2T-99440A60-AA)" autocomplete="off">
+      <button type="submit" class="btn-navy">Buscar</button>
+    </form>
+  </section>
+
+  <section class="shelf">
+    <div class="wrap">
+      <h2>Equipá tu Ranger 2023+</h2>
+      <p class="sub">Accesorios originales Ford para el trabajo y la ruta fueguina.</p>
+      <div class="rail-wrap"><button class="rail-arrow prev" type="button" aria-label="Anteriores" data-rail="railRanger" data-dir="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="prail" id="railRanger"></div><button class="rail-arrow next" type="button" aria-label="Siguientes" data-rail="railRanger" data-dir="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+    </div>
+  </section>
+
+  <section class="shelf">
+    <div class="wrap">
+      <h2>Kit de remolque Ranger 2023+</h2>
+      <p class="sub">Barra original para hasta 3.500 kg con cabezal, bocha, módulo eléctrico y cableado. Pedí el kit completo y lo instalás de una vez.</p>
+      <div class="rail-wrap"><button class="rail-arrow prev" type="button" aria-label="Anteriores" data-rail="railKit" data-dir="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="prail" id="railKit"></div><button class="rail-arrow next" type="button" aria-label="Siguientes" data-rail="railKit" data-dir="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+      <div class="kit-cta"><span>Total del kit <b id="comboTotal"></b></span><button class="btn-line" id="comboAdd" type="button">Agregar el kit al pedido</button></div>
+    </div>
+  </section>
+
+  <section class="wrap hbanners">
+    <a class="hbanner" href="#repuestos" data-sec="rep" data-cat="Frenos"><img src="assets/banner/frenos.webp" alt="" loading="lazy"><div><h2>Frenos</h2><span class="pill">Ver</span></div></a>
+    <a class="hbanner" href="#accesorios" data-sec="acc" data-cat="Barras y jaulas"><img src="assets/banner/ruta-nieve.webp" alt="" loading="lazy"><div><h2>Barras y jaulas</h2><p>Preparada para la ruta fueguina</p><span class="pill">Comprar</span></div></a>
+  </section>
+
+  <section class="morecats">
+    <div class="wrap">
+      <h2>Conocé más categorías</h2>
+      <p class="sub">Todo lo que necesitás para tu vehículo está en Sevillano Repuestos</p>
+      <div class="catgrid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section class="popular">
+    <div class="wrap">
+      <h2>Los más populares</h2>
+      <p class="sub">Encontrá lo que más se pide para tu Ford</p>
+      <div class="rail-wrap"><button class="rail-arrow prev" type="button" aria-label="Anteriores" data-rail="railPop" data-dir="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="prail" id="railPop"></div><button class="rail-arrow next" type="button" aria-label="Siguientes" data-rail="railPop" data-dir="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CATALOGO ============ -->
+<section class="view" id="v-catalogo" data-view="catalogo" hidden>
+  <div class="wrap pad">
+    <div class="vbar" id="vbar"></div>
+    <div class="notice" id="repNotice" hidden><b>Catálogo de repuestos en preparación.</b> Lo estamos armando con el equipo de repuestos. Por ahora ves productos de ejemplo; para un repuesto puntual, consultanos por WhatsApp.</div>
+    <div class="cat-layout">
+      <aside class="filters" id="filters" aria-label="Filtros">
+        <div class="filters-head"><h2>Filtros</h2><button class="link" type="button" id="fClear">Limpiar</button></div>
+        <div id="fBody"></div>
+        <button class="btn btn-primary only-mobile" type="button" id="fDone">Ver resultados</button>
+      </aside>
+      <div class="results">
+        <div class="results-head">
+          <h1 id="resTitle">Catálogo</h1>
+          <div class="results-tools">
+            <button class="btn btn-ghost only-mobile" type="button" id="fOpen">Filtros</button>
+            <label for="sort" class="sr">Ordenar</label>
+            <select id="sort"><option value="rel">Más relevantes</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select>
+          </div>
+        </div>
+        <div class="grid" id="resGrid"></div>
+        <p class="sample">Productos, precios y stock de ejemplo para el prototipo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTO ============ -->
+<section class="view" id="v-producto" data-view="producto" hidden>
+  <div class="wrap pad" id="pdp"></div>
+</section>
+
+<!-- ============ CARRITO ============ -->
+<section class="view" id="v-carrito" data-view="carrito" hidden>
+  <div class="wrap pad">
+    <h1 class="page-title">Tu pedido</h1>
+    <div id="cartBody"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="regret"><a class="btn-ghost" href="https://wa.me/5492964589704?text=Hola%2C%20quiero%20arrepentirme%20de%20una%20compra." target="_blank" rel="noopener">Botón de arrepentimiento</a></div>
+    <div class="foot-grid">
+      <div class="foot-brand"><img src="assets/logo.webp?v=20261210" alt="Ford Sevillano Repuestos" width="96" height="96"></div>
+      <div><h3>Sucursales</h3><p>Casa central Río Grande y sucursal Ushuaia, Tierra del Fuego. Retiro en el mostrador de posventa.</p></div>
+      <div><h3>Mi pedido</h3><ul><li><a href="#carrito">Ver mi pedido</a></li><li><a href="https://wa.me/5492964589704" target="_blank" rel="noopener">WhatsApp: +54 9 2964 58-9704</a></li></ul></div>
+      <div><h3>Preguntas frecuentes</h3><ul><li><a href="#inicio">Cómo comprar</a></li><li><a href="#inicio">Envíos al continente</a></li></ul></div>
+      <div><h3>Más de Sevillano</h3><ul><li><a href="#inicio">Institucional</a></li><li><a href="#inicio">Términos, condiciones de uso y política de privacidad</a></li></ul></div>
+    </div>
+    <div class="foot-base">© 2026 Ford Sevillano Repuestos · Prototipo de diseño</div>
+  </div>
+</footer>
+
+<button class="wa-fab" type="button" data-wa="general" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="waModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+    <div class="wa-head"><b id="waTitle">WhatsApp · Sevillano Repuestos</b><button type="button" class="x" id="waClose" aria-label="Cerrar">×</button></div>
+    <div class="wa-chat"><div class="bubble" id="waText"></div></div>
+    <div class="wa-foot">
+      <p id="waNote"></p>
+      <div class="wa-actions"><button type="button" class="btn btn-outline" id="waCopy">Copiar mensaje</button><a class="btn btn-wa" id="waGo" href="https://wa.me/5492964589704" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="data/accesorios.js?v=20261211b" defer></script>
+<script src="main.js?v=20261211e" defer></script>
+</body>
+</html>
