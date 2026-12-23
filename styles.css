@@ -427,7 +427,7 @@ main{padding-bottom:62px}
 .announce{background:#0B0F17;color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:8px 16px;line-height:1.35}
 .top{position:sticky;top:0;background:#fff;color:var(--navy);box-shadow:0 1px 0 #E6E9EE}
 .top-row{gap:22px;padding-block:8px}
-.brand img{width:56px;height:56px;border-radius:8px}
+.brand img{width:92px;height:92px;border-radius:10px;image-rendering:auto}
 .search{max-width:none;background:#fff;border:1px solid #CDD3DC;border-radius:4px}
 .search input{height:42px;font-size:15px}
 .search button{background:#fff;color:var(--navy);width:46px}
@@ -566,7 +566,7 @@ main{padding-bottom:62px}
 .contact-btn,.cats{display:none}
 .burger{display:block}
 .top-row{flex-wrap:wrap;gap:6px 12px}
-.brand img{width:48px;height:48px}
+.brand img{width:64px;height:64px}
 .cart-btn{margin-left:auto}
 .search{order:3;flex:1 1 100%}
 .promo-track{padding:0;gap:0;scroll-padding:0}
