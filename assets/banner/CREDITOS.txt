@@ -11,4 +11,4 @@ Categorías de repuestos (assets/rep/), fotos de Unsplash (licencia Unsplash, us
 - baterias.webp: @nosmoke, https://unsplash.com/photos/CH7kRmyBQ4I
 - frenos.webp: la misma foto del banner de frenos.
 
-Imágenes de repuestos en assets/rep/ia/ (batería, bidón y botella de aceite, zapatas con Higgsfield; líquido de frenos, tope y espiral con Buzzy): generadas con IA el 23/12/2026, sin marca. Se muestran con la etiqueta "Imagen ilustrativa".
+Imágenes de repuestos en assets/rep/ia/ (batería, bidón y botella de aceite, zapatas con Higgsfield; líquido de frenos, tope, espiral, elástico, filtro de caja, travesaño y ajustador con Buzzy): generadas con IA el 23/12/2026, sin marca. Se muestran con la etiqueta "Imagen ilustrativa".

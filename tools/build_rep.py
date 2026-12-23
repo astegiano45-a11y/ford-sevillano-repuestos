@@ -48,11 +48,14 @@ DESC = {
 }
 # Foto ilustrativa: foto oficial de otra pieza del mismo tipo (sin IA). Primer patrón que coincide.
 ILUS = [
- (r'AJUSTADOR|TRAVESA', None),
+ (r'AJUSTADOR', 'ia:ajustador'),
+ (r'TRAVESA', 'ia:travesano'),
+ (r'ELAST', 'ia:elastico'),
+ (r'^FILTRO$', 'HU5Z-9155-A'),  # 98FU/9155: filtro de combustible
  (r'AISLA|SOPORTE|TOPE|CAZOL', 'ia:tope'),
  (r'ESPIRAL', 'ia:espiral'),
  (r'LIQ', 'ia:liquido'),
- (r'FILTRO CAJA|F/ACEITE TRAN', None),
+ (r'FILTRO CAJA|F/ACEITE TRAN', 'ia:filtro-caja'),
  (r'FILTRO.*ACEITE|FILT.*ACEIT|ELEMENTO.*ACEITE', 'JS1-6744-AA'),
  (r'FILTRO.*AIRE|ELEMENTO.*AIRE', '7C3Z-9601-A'),
  (r'HABIT|POLEN|POLEM|CABINA|ANTIP', 'CN1Z-19N619-A'),
