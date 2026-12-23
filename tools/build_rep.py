@@ -46,6 +46,32 @@ DESC = {
  'Frenos': 'Pastillas, discos, zapatas y líquido de frenos.',
  'Baterías': 'Baterías de 12 V para autos y camionetas.',
 }
+# Foto ilustrativa: foto oficial de otra pieza del mismo tipo (sin IA). Primer patrón que coincide.
+ILUS = [
+ (r'AISLA|SOPORTE|TOPE|CAZOL|AJUSTADOR|TRAVESA', None),
+ (r'FILTRO CAJA', None),
+ (r'FILTRO.*ACEITE|FILT.*ACEIT|ELEMENTO.*ACEITE', 'JS1-6744-AA'),
+ (r'FILTRO.*AIRE|ELEMENTO.*AIRE', '7C3Z-9601-A'),
+ (r'HABIT|POLEN|POLEM|CABINA|ANTIP', 'CN1Z-19N619-A'),
+ (r'DIESEL|GASOIL', 'KU2J-9155-AA'),
+ (r'COMBUS|COMB ', 'HU5Z-9155-A'),
+ (r'PASTILL', 'MB1A-2K021-HB'),
+ (r'DISCO', 'JL3Z-2C026-D'),
+ (r'AMORT', 'E3BZ-18124-H'),
+ (r'ROTUL', 'FS1-3394-AB'),
+ (r'BIELET', 'DG9Z-5K484-A'),
+ (r'BRAZO|PARRILL', 'BE8Z-3078-C'),
+ (r'CORREA.*DISTRIB', 'GN1Z-6268-D'),
+ (r'CORREA', 'AB39-6C301-AB'),
+ (r'GUIA', '1778291'),
+ (r'CADENA', 'BK3Z-6268-A'),
+ (r'TENSOR|RODILL', '3M5Q-6A228-AE'),
+]
+def ilus(d):
+    for pat, ref in ILUS:
+        if re.search(pat, d.upper()):
+            return ref
+    return None
 items = []
 for i, line in enumerate(l for l in open(src, encoding='utf-8') if l.strip()):
     code, d, cat, rg, ush, price = line.rstrip('\n').split('|')
@@ -57,5 +83,8 @@ for i, line in enumerate(l for l in open(src, encoding='utf-8') if l.strip()):
     foto = 'assets/rep/p/' + show(code) + '.webp'
     if os.path.exists(foto):
         items[-1]['img'] = foto  # foto oficial de tiendaford.ar, cruzada por código exacto
+    elif ilus(d):
+        items[-1]['img'] = 'assets/rep/p/' + ilus(d) + '.webp'
+        items[-1]['flag'] = 'ilustrativa'
 open(out, 'w', encoding='utf-8').write('/* Generado por tools/build_rep.py. No editar a mano. */\nwindow.REPUESTOS = ' + json.dumps(items, ensure_ascii=False) + ';\n')
 print(len(items), 'repuestos')

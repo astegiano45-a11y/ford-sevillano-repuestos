@@ -83,7 +83,7 @@
   var art = function (cat) { return '<svg viewBox="0 0 120 120" aria-hidden="true">' + (ART[cat] || ACC_ART[cat] || ART['Filtros']) + '</svg>'; };
   var pic = function (p, big) {
     if (p.img) {
-      var flag = p.flag === 'reemplazar' ? '<span class="pflag">Foto provisoria</span>' : (p.flag === 'revisar' ? '<span class="pflag warn">Foto a revisar</span>' : (p.flag === 'linea' ? '<span class="pflag info">Foto de la línea</span>' : ''));
+      var flag = p.flag === 'reemplazar' ? '<span class="pflag">Foto provisoria</span>' : (p.flag === 'revisar' ? '<span class="pflag warn">Foto a revisar</span>' : (p.flag === 'linea' ? '<span class="pflag info">Foto de la línea</span>' : (p.flag === 'ilustrativa' ? '<span class="pflag info">Imagen ilustrativa</span>' : '')));
       return '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' + flag;
     }
     return drawing(p);
@@ -375,7 +375,7 @@
       avail = '<div><span>Disponibilidad</span>' + s + '</div><div><span>Por sucursal</span><b class="s-q">Se confirma al hacer el pedido</b></div>';
     }
     var flagNote = p.flag === 'reemplazar' ? '<p class="note">Foto provisoria tomada de internet: hay que reemplazarla por una propia antes de publicar.</p>' :
-      (p.flag === 'linea' ? '<p class="note">Foto ilustrativa de la línea del fabricante: el modelo para tu vehículo puede variar en detalles.</p>' : p.flag === 'revisar' ? '<p class="note">La foto puede no corresponder a este producto: revisarla.</p>' : (!p.img && p.sec === 'acc' ? '<p class="note">Falta la foto de este accesorio.</p>' : ''));
+      (p.flag === 'linea' ? '<p class="note">Foto ilustrativa de la línea del fabricante: el modelo para tu vehículo puede variar en detalles.</p>' : p.flag === 'ilustrativa' ? '<p class="note">Imagen ilustrativa de una pieza del mismo tipo: la de tu vehículo puede verse distinta. Te confirmamos el código exacto por WhatsApp.</p>' : p.flag === 'revisar' ? '<p class="note">La foto puede no corresponder a este producto: revisarla.</p>' : (!p.img && p.sec === 'acc' ? '<p class="note">Falta la foto de este accesorio.</p>' : ''));
     var desc = p.sec === 'rep' ? '<h2>Descripción</h2><p>' + esc(p.desc) + '</p><p>Código ' + esc(p.code) + '. Antes de cerrar el pedido te confirmamos por WhatsApp que sea el correcto para tu vehículo (con la patente o el número de chasis es más rápido).</p>' :
       '<h2>Detalles</h2><p>' + esc(p.ford ? 'Accesorio original Ford, código ' + p.code + '.' : 'Accesorio de la marca ' + p.make + ', código ' + p.code + '.') + ' Te confirmamos la instalación y la compatibilidad exacta con tu versión por WhatsApp.</p>';
     $('#pdp').innerHTML = '<nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a><span>/</span><a href="#' + secHash + '" data-sec="' + p.sec + '">' + SEC[p.sec] + '</a><span>/</span><a href="#' + secHash + '" data-sec="' + p.sec + '" data-cat="' + esc(p.cat) + '">' + esc(p.cat) + '</a></nav>' +
