@@ -3,3 +3,10 @@ ushuaia.webp    - Ze Paulo (@zepaulotravel) - https://unsplash.com/photos/a-body
 ruta-nieve.webp - Noman Craft (@cr_noman) - https://unsplash.com/photos/snowy-road-toward-jagged-mountains-i2pyaaRXH74
 frenos.webp     - Erik Mclean (@introspectivedsgn) - https://unsplash.com/photos/close-up-of-a-cars-brake-rotor-and-caliper-vS2shmNei2E
 taller-frenos.webp - Benjamin Brunner (@ben_brunner) - https://unsplash.com/photos/white-and-silver-round-device-al01Ad0f_KI
+
+Categorías de repuestos (assets/rep/), fotos de Unsplash (licencia Unsplash, uso comercial gratis):
+- lubricacion.webp: Tim Mossholder, https://unsplash.com/photos/V37iTrYZz2E
+- distribucion.webp: Chad Kirchoff, https://unsplash.com/photos/xe-e69j6-Ds
+- suspension.webp: Joshua Vialdores, https://unsplash.com/photos/yXdAs7284sY
+- baterias.webp: @nosmoke, https://unsplash.com/photos/CH7kRmyBQ4I
+- frenos.webp: la misma foto del banner de frenos.

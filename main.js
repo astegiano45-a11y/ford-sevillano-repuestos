@@ -22,32 +22,18 @@
     'Fiat': { 'Toro': ['Freedom 2.0 TD', 'Volcano 2.0 TD'], 'Cronos': ['Drive 1.3'] }
   };
 
-  /* ---------- repuestos (ejemplos hasta que se cargue el catálogo real) ---------- */
-  var GROUPS = [
-    { id: 'mantenimiento', name: 'Mantenimiento', cats: ['Filtros', 'Bujías', 'Lubricantes'] },
-    { id: 'mecanica', name: 'Mecánica ligera', cats: ['Frenos', 'Suspensión', 'Baterías', 'Limpiaparabrisas'] },
-    { id: 'motor', name: 'Motor y transmisión', cats: ['Motor', 'Embrague'] },
-    { id: 'colision', name: 'Colisión e iluminación', cats: ['Iluminación', 'Espejos'] }
-  ];
-  var REP_CATS = GROUPS.reduce(function (a, g) { return a.concat(g.cats); }, []);
+  /* ---------- repuestos de service (data/repuestos.js, planilla de stock en solo lectura) ---------- */
+  var REP_CATS = ['Lubricación', 'Distribución', 'Suspensión', 'Frenos', 'Baterías'];
+  var REP_INFO = {
+    'Lubricación': ['lubricacion', 'Aceites y filtros de aceite, aire, combustible y habitáculo.', 'Consultar lubricación'],
+    'Distribución': ['distribucion', 'Correas, cadenas, tensores y rodillos del motor.', 'Consultar distribución'],
+    'Suspensión': ['suspension', 'Amortiguadores, rótulas, bieletas y brazos de suspensión.', 'Consultar suspensión'],
+    'Frenos': ['frenos', 'Pastillas, discos, zapatas y líquido de frenos.', 'Consultar frenos'],
+    'Baterías': ['baterias', 'Baterías de 12 V para autos y camionetas.', 'Consultar baterías']
+  };
+  var GROUPS = [{ id: 'service', name: 'Repuestos de service', cats: REP_CATS }];
   var ALL = '*';
-  var REP = [
-    { id: 1, code: 'EJ-0001', name: 'Filtro de aceite', make: 'Motorcraft', cat: 'Filtros', fits: 'Ford Ranger 2.2 y 3.2 TDCi (2012-2025)', models: ['Ranger'], price: 18500, rg: 24, ush: 6, desc: 'Filtro de aceite original para motores diésel Duratorq. Se cambia en cada service, junto con el aceite.' },
-    { id: 2, code: 'EJ-0002', name: 'Pastillas de freno delanteras', make: 'Ford original', cat: 'Frenos', fits: 'Ford Ranger (2012-2025)', models: ['Ranger'], price: 96900, rg: 8, ush: 0, desc: 'Juego para ambas ruedas delanteras, con sensores de desgaste cuando corresponde.' },
-    { id: 3, code: 'EJ-0003', name: 'Filtro de aire de motor', make: 'Motorcraft', cat: 'Filtros', fits: 'Ford EcoSport 1.5 y 2.0 (2013-2021)', models: ['EcoSport'], price: 27300, rg: 12, ush: 4, desc: 'Reemplazo directo del filtro original. En caminos de ripio conviene revisarlo cada 10.000 km.' },
-    { id: 4, code: 'EJ-0004', name: 'Kit de distribución con bomba de agua', make: 'Ford original', cat: 'Motor', fits: 'Ford Focus 1.6 (2010-2019)', models: ['Focus'], price: 248000, rg: 2, ush: 1, desc: 'Correa, tensor, rodillo y bomba de agua. Recomendamos instalarlo en taller.' },
-    { id: 5, code: 'EJ-0005', name: 'Amortiguador delantero', make: 'Monroe', cat: 'Suspensión', fits: 'Ford Ranger 4x4 (2016-2025)', models: ['Ranger'], price: 132500, rg: 4, ush: 2, desc: 'Amortiguador hidráulico delantero, precio por unidad. Se cambian de a pares.' },
-    { id: 6, code: 'EJ-0006', name: 'Juego de bujías x4', make: 'Motorcraft', cat: 'Bujías', fits: 'Ford Ka 1.5 (2016-2021)', models: ['Ka'], price: 41200, rg: 0, ush: 3, desc: 'Juego de cuatro bujías para motor Dragon 1.5.' },
-    { id: 7, code: 'EJ-0007', name: 'Lámpara H4 60/55 W', make: 'Philips', cat: 'Iluminación', fits: 'Universal, faros H4 de 12 V', models: [ALL], price: 9800, rg: 40, ush: 15, desc: 'Lámpara halógena para luz alta y baja. Precio por unidad.' },
-    { id: 8, code: 'EJ-0008', name: 'Batería 12 V 75 Ah', make: 'Moura', cat: 'Baterías', fits: 'Varias marcas y modelos (consultar medida)', models: [ALL], price: 189000, rg: 5, ush: 0, desc: 'Libre de mantenimiento. Antes de cerrar te confirmamos medida y borne por WhatsApp.' },
-    { id: 9, code: 'EJ-0009', name: 'Filtro de aire de motor', make: 'Mann', cat: 'Filtros', fits: 'Toyota Hilux 2.4 y 2.8 (2016-2025)', models: ['Hilux'], price: 31400, rg: 7, ush: 3, desc: 'Filtro alternativo de primera marca para Hilux.' },
-    { id: 10, code: 'EJ-0010', name: 'Pastillas de freno delanteras', make: 'Fras-le', cat: 'Frenos', fits: 'Volkswagen Amarok (2010-2025)', models: ['Amarok'], price: 74600, rg: 3, ush: 2, desc: 'Juego para ambas ruedas delanteras.' },
-    { id: 11, code: 'EJ-0011', name: 'Escobillas limpiaparabrisas (par)', make: 'Ford original', cat: 'Limpiaparabrisas', fits: 'Ford Territory (2020-2025)', models: ['Territory'], price: 35900, rg: 10, ush: 5, desc: 'Par de escobillas delanteras de reemplazo original.' },
-    { id: 12, code: 'EJ-0012', name: 'Filtro de combustible', make: 'Wega', cat: 'Filtros', fits: 'Chevrolet S10 2.8 (2012-2025)', models: ['S10'], price: 29700, rg: 0, ush: 0, desc: 'Filtro de gasoil con separador de agua. Sin stock: se trae a pedido.' },
-    { id: 13, code: 'EJ-0013', name: 'Aceite sintético 5W-30 x 4 L', make: 'Motorcraft', cat: 'Lubricantes', fits: 'Ford Ka, EcoSport y Focus nafta', models: ['Ka', 'EcoSport', 'Focus'], price: 62000, rg: 30, ush: 12, desc: 'Aceite de especificación Ford para motores nafteros. Consultá la cantidad exacta para tu motor.' },
-    { id: 15, code: 'EJ-0015', name: 'Kit de embrague', make: 'Valeo', cat: 'Embrague', fits: 'Ford Ranger 2.2 TDCi (2012-2025)', models: ['Ranger'], price: 412000, rg: 1, ush: 0, desc: 'Disco, placa y rulemán de empuje. Instalación en taller.' },
-    { id: 16, code: 'EJ-0016', name: 'Espejo exterior izquierdo', make: 'Ford original', cat: 'Espejos', fits: 'Ford EcoSport (2013-2021)', models: ['EcoSport'], price: 154000, rg: 0, ush: 1, desc: 'Espejo completo con regulación eléctrica, sin pintar.' }
-  ].map(function (p) { p.sec = 'rep'; return p; });
+  var REP = (window.REPUESTOS || []).map(function (p) { p.sec = 'rep'; return p; });
 
   /* ---------- accesorios reales (data/accesorios.js, planilla de franco) ---------- */
   var ACC_CATS = ['Caja de carga', 'Barras y jaulas', 'Remolque', 'Protección', 'Exterior', 'Interior', 'Seguridad', 'Fijaciones y bulonería'];
@@ -129,7 +115,7 @@
   /* ---------- piezas de interfaz ---------- */
   var stockHtml = function (p) {
     if (p.sec === 'rep') {
-      var one = function (label, n) { return '<span class="' + (n > 0 ? 's-ok' : 's-no') + '"><i></i>' + label + ': ' + (n > 0 ? 'hay ' + n : 'a pedido') + '</span>'; };
+      var one = function (label, n) { return '<span class="' + (n > 0 ? 's-ok' : 's-no') + '"><i></i>' + label + ': ' + (n > 0 ? 'disponible' : 'a pedido') + '</span>'; };
       return '<div class="stock">' + one('Río Grande', p.rg) + one('Ushuaia', p.ush) + '</div>';
     }
     if (p.stock == null) return '<div class="stock"><span class="s-q"><i></i>Consultar disponibilidad</span></div>';
@@ -195,8 +181,8 @@
   var menuLinks = function (sec) {
     if (sec === 'acc') return '<a class="all" href="#accesorios" data-sec="acc">Ver todos los accesorios</a>' +
       ACC_CATS.map(function (c) { return '<a href="#accesorios" data-sec="acc" data-cat="' + esc(c) + '">' + esc(c) + '</a>'; }).join('');
-    return '<a class="all" href="#repuestos" data-sec="rep">Ver todos los repuestos</a><div class="dd-cols">' +
-      GROUPS.map(function (g) { return '<div class="dd-group"><a class="gh" href="#repuestos" data-sec="rep" data-group="' + g.id + '">' + g.name + '</a>' + g.cats.map(function (c) { return '<a href="#repuestos" data-sec="rep" data-cat="' + esc(c) + '">' + esc(c) + '</a>'; }).join('') + '</div>'; }).join('') + '</div>';
+    return '<a class="all" href="#repuestos" data-sec="rep">Ver todos los repuestos</a>' +
+      REP_CATS.map(function (c) { return '<a href="#repuestos" data-sec="rep" data-cat="' + esc(c) + '">' + esc(c) + '</a>'; }).join('');
   };
   var paintNav = function () {
     var inCat = currentView === 'catalogo';
@@ -312,7 +298,7 @@
       if (p.sec === 'rep' && st.branch === 'ush' && p.ush <= 0) return false;
       if (p.sec === 'acc' && st.make === 'ford' && !p.ford) return false;
       if (p.sec === 'acc' && st.make === 'multi' && p.ford) return false;
-      if (q && (p.name + ' ' + p.code + ' ' + p.fits + ' ' + p.make + ' ' + p.cat).toLowerCase().indexOf(q) < 0) return false;
+      if (q && (p.name + ' ' + p.code + ' ' + (p.raw || '') + ' ' + p.fits + ' ' + p.make + ' ' + p.cat).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
     var pr = function (p) { return p.price == null ? Infinity : p.price; };
@@ -322,17 +308,32 @@
     return list;
   };
   var paintFilters = function () {
-    var cats = st.sec === 'acc' ? ACC_CATS : (st.sec === 'rep' ? REP_CATS : []);
+    var cats = st.sec === 'acc' ? ACC_CATS : [];
     var html = cats.length ? '<fieldset><legend>Categoría</legend><div class="chips">' + cats.map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '" aria-pressed="' + (st.cats.indexOf(c) >= 0) + '">' + esc(c) + '</button>'; }).join('') + '</div></fieldset>' : '';
     if (st.sec === 'acc') html += '<fieldset><legend>Marca</legend>' + [['all', 'Todas'], ['ford', 'Ford original'], ['multi', 'Multimarca']].map(function (o) { return '<label class="radio"><input type="radio" name="fMake" value="' + o[0] + '"' + (st.make === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</fieldset>';
     if (st.sec === 'rep') html += '<fieldset><legend>Disponible en</legend>' + [['all', 'Cualquier sucursal'], ['rg', 'Río Grande'], ['ush', 'Ushuaia']].map(function (o) { return '<label class="radio"><input type="radio" name="fBranch" value="' + o[0] + '"' + (st.branch === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</fieldset>';
     if (st.sec === 'all') html += '<p class="hint">Resultados de accesorios y repuestos. Elegí una sección arriba para filtrar por categoría.</p>';
     $('#fBody').innerHTML = html;
   };
+  var paintRepTop = function () {
+    var on = st.sec === 'rep';
+    var showCards = on && !st.cats.length && !st.q;
+    $('#repHead').hidden = !showCards;
+    $('.cat-layout').hidden = showCards;
+    $('#vbar').hidden = showCards;
+    $('#repSample').hidden = !on;
+    $('#repCards').hidden = !showCards;
+    $('#repTabs').hidden = !on;
+    if (!on) return;
+    if (showCards) $('#repCards').innerHTML = REP_CATS.map(function (c) { var i = REP_INFO[c]; var n = REP.filter(function (p) { return p.cat === c; }).length;
+      return '<a class="repcard" href="#repuestos" data-sec="rep" data-cat="' + esc(c) + '"><div><h2>' + esc(c) + '</h2><p>' + i[1] + '</p><span class="btn-navy">' + i[2] + ' <span aria-hidden="true">→</span></span><small>' + n + ' productos</small></div><img src="assets/rep/' + i[0] + '.webp" alt="" loading="lazy"></a>'; }).join('');
+    $('#repTabs').innerHTML = '<a href="#repuestos" data-sec="rep" data-group="service" role="tab" aria-selected="' + (!st.cats.length || st.cats.length === REP_CATS.length) + '">Todos</a>' +
+      REP_CATS.map(function (c) { return '<a href="#repuestos" data-sec="rep" data-cat="' + esc(c) + '" role="tab" aria-selected="' + (st.cats.length === 1 && st.cats[0] === c) + '">' + esc(c) + '</a>'; }).join('');
+  };
   var paintCatalog = function () {
     var veh = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v2M17 19v2"/></svg>';
     $('#vbar').innerHTML = veh + (st.brand ? '<span>Mostrando lo compatible con <b>' + esc(vehicleText()) + '</b></span><a class="link" href="#inicio">Cambiar vehículo</a>' : '<span>Elegí tu vehículo para ver solo lo compatible.</span><a class="link" href="#inicio">Elegir vehículo</a>');
-    $('#repNotice').hidden = st.sec !== 'rep';
+    paintRepTop();
     paintFilters();
     $('#sort').value = st.sort;
     var list = filtered();
@@ -367,7 +368,7 @@
     var secHash = p.sec === 'acc' ? 'accesorios' : 'repuestos';
     var avail;
     if (p.sec === 'rep') {
-      var row = function (label, n) { return '<div><span>' + label + '</span><b class="' + (n > 0 ? 's-ok' : 's-no') + '"><i></i>' + (n > 0 ? n + ' disponibles' : 'A pedido') + '</b></div>'; };
+      var row = function (label, n) { return '<div><span>' + label + '</span><b class="' + (n > 0 ? 's-ok' : 's-no') + '"><i></i>' + (n > 0 ? 'Disponible' : 'A pedido') + '</b></div>'; };
       avail = row('Casa central Río Grande', p.rg) + row('Sucursal Ushuaia', p.ush);
     } else {
       var s = p.stock == null ? '<b class="s-q"><i></i>A consultar</b>' : (p.stock > 0 ? '<b class="s-ok"><i></i>En stock (' + p.stock + ')</b>' : '<b class="s-no"><i></i>A pedido</b>');
@@ -375,13 +376,13 @@
     }
     var flagNote = p.flag === 'reemplazar' ? '<p class="note">Foto provisoria tomada de internet: hay que reemplazarla por una propia antes de publicar.</p>' :
       (p.flag === 'linea' ? '<p class="note">Foto ilustrativa de la línea del fabricante: el modelo para tu vehículo puede variar en detalles.</p>' : p.flag === 'revisar' ? '<p class="note">La foto puede no corresponder a este producto: revisarla.</p>' : (!p.img && p.sec === 'acc' ? '<p class="note">Falta la foto de este accesorio.</p>' : ''));
-    var desc = p.sec === 'rep' ? '<h2>Descripción</h2><p>' + esc(p.desc) + '</p><p class="sample">Producto de ejemplo para el prototipo.</p>' :
+    var desc = p.sec === 'rep' ? '<h2>Descripción</h2><p>' + esc(p.desc) + '</p><p>Código ' + esc(p.code) + '. Antes de cerrar el pedido te confirmamos por WhatsApp que sea el correcto para tu vehículo (con la patente o el número de chasis es más rápido).</p>' :
       '<h2>Detalles</h2><p>' + esc(p.ford ? 'Accesorio original Ford, código ' + p.code + '.' : 'Accesorio de la marca ' + p.make + ', código ' + p.code + '.') + ' Te confirmamos la instalación y la compatibilidad exacta con tu versión por WhatsApp.</p>';
     $('#pdp').innerHTML = '<nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a><span>/</span><a href="#' + secHash + '" data-sec="' + p.sec + '">' + SEC[p.sec] + '</a><span>/</span><a href="#' + secHash + '" data-sec="' + p.sec + '" data-cat="' + esc(p.cat) + '">' + esc(p.cat) + '</a></nav>' +
       '<div class="pdp"><div class="pdp-art' + (p.img ? ' photo' : '') + '">' + pic(p, true) + '</div><div class="pdp-info">' +
       '<span class="meta">' + esc(p.make) + ' · Código ' + esc(p.code) + '</span><h1>' + esc(p.name) + '</h1>' +
       (p.card ? '<div class="paybox"><div><span>Efectivo</span><b class="price">' + priceTxt(p) + '</b><small>' + p.cashOff + '% de descuento</small></div><div><span>Tarjeta Visa o Master</span><b>' + (p.from ? 'Desde ' : '') + money(p.card) + '</b><small>' + p.cuotas + ' cuotas sin interés de ' + money(Math.round(p.card / p.cuotas)) + '</small></div></div><span class="tax">Precios con instalación en nuestro taller incluida.' + (p.from ? ' El precio final depende de la versión: te lo confirmamos por WhatsApp.' : '') + '</span>'
-        : '<span class="price' + (p.price == null ? ' ask' : '') + '">' + priceTxt(p) + '</span><span class="tax">' + (p.price == null ? 'Te cotizamos el precio por WhatsApp.' : p.noMo ? 'Precio del repuesto sin instalación. Si querés que lo coloquemos en el taller, te cotizamos la mano de obra por WhatsApp.' : p.sec === 'acc' ? 'Precio de lista. Falta confirmar si incluye IVA.' : 'Precio sin impuestos nacionales: a definir con el contador.') + '</span>') +
+        : '<span class="price' + (p.price == null ? ' ask' : '') + '">' + priceTxt(p) + '</span><span class="tax">' + (p.price == null ? 'Te cotizamos el precio por WhatsApp.' : p.noMo ? 'Precio del repuesto sin instalación. Si querés que lo coloquemos en el taller, te cotizamos la mano de obra por WhatsApp.' : p.sec === 'acc' ? 'Precio de lista. Falta confirmar si incluye IVA.' : 'Precio de lista. Te confirmamos compatibilidad y stock por WhatsApp.') + '</span>') +
       '<div class="branch-stock">' + avail + '</div>' +
       '<div class="buy"><div class="qty"><button type="button" id="qMinus" aria-label="Restar uno">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="Sumar uno">+</button></div>' +
       '<button class="btn btn-primary" type="button" id="pAdd">Agregar al pedido</button></div>' +
@@ -443,6 +444,26 @@
   /* ---------- WhatsApp ---------- */
   var lastFocus = null;
   var WA_NUM = '5492964589704', WA_SHOW = '+54 9 2964 58-9704';
+  var askText = '';
+  var initAsk = function () {
+    var y = new Date().getFullYear() + 1, o = '';
+    for (var i = y; i >= 1990; i--) o += '<option>' + i + '</option>';
+    $('#aYear').insertAdjacentHTML('beforeend', o);
+    if (st.brand) $('#aModel').value = [st.brand, st.model, st.version].filter(Boolean).join(' ');
+    if (st.year) $('#aYear').value = st.year;
+    $('#askForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var req = ['#aModel', '#aPart', '#aName'], bad = req.filter(function (k) { return !$(k).value.trim(); });
+      req.forEach(function (k) { $(k).setAttribute('aria-invalid', bad.indexOf(k) >= 0 ? 'true' : 'false'); });
+      $('#aErr').hidden = !bad.length;
+      if (bad.length) { $(bad[0]).focus(); return; }
+      var v = function (k) { return $(k).value.trim(); };
+      askText = 'Hola, busco un repuesto.\nVehículo: ' + v('#aModel') + (v('#aYear') ? ' ' + v('#aYear') : '') + '\nRepuesto: ' + v('#aPart') +
+        (v('#aPlate') ? '\nPatente: ' + v('#aPlate').toUpperCase() : '') + (v('#aVin') ? '\nVIN: ' + v('#aVin').toUpperCase() : '') +
+        '\nSucursal: ' + v('#aBranch') + '\nNombre: ' + v('#aName');
+      openWa('ask');
+    });
+  };
   var openWa = function (kind, id) {
     var txt, note = 'Te atiende el asesor de repuestos (' + WA_SHOW + '). Revisá el mensaje y tocá Abrir WhatsApp.';
     if (kind === 'order') {
@@ -450,6 +471,12 @@
       txt = orderText(); note = 'El pedido va al asesor de repuestos (' + WA_SHOW + ')' + (d ? ', con entrega: ' + d.branch : '') + '. El vendedor confirma stock, precio final y envío.';
     } else if (kind === 'prod') {
       var p = byId(id); txt = 'Hola, quiero consultar por este ' + (p.sec === 'acc' ? 'accesorio' : 'repuesto') + ':\n' + p.name + ' (' + p.code + ')' + (st.brand ? '\nMi vehículo: ' + vehicleText() : '');
+    } else if (kind === 'rg' || kind === 'ush') {
+      txt = 'Hola, quiero consultar por un repuesto en la sucursal ' + (kind === 'rg' ? 'Río Grande' : 'Ushuaia') + '.' + (st.brand ? '\nMi vehículo: ' + vehicleText() : '');
+    } else if (kind === 'envio') {
+      txt = 'Hola, quiero consultar por un envío de repuestos al continente.\nLocalidad: ';
+    } else if (kind === 'ask') {
+      txt = askText;
     } else {
       txt = 'Hola, quiero consultar por un repuesto o accesorio.' + (st.brand ? '\nMi vehículo: ' + vehicleText() : '');
     }
@@ -485,6 +512,8 @@
     else if (/^producto-\d+$/.test(h)) { view = 'producto'; pid = +h.split('-')[1]; var p = byId(pid); if (p) st.sec = p.sec; }
     currentView = view;
     $$('.view').forEach(function (v) { v.hidden = v.dataset.view !== view; });
+    var help = view === 'inicio' || (view === 'catalogo' && st.sec === 'rep');
+    $('#where').hidden = !help; $('#askpart').hidden = !help;
     $$('.tabbar a').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === view); });
     $('#filters').classList.remove('open');
     if (view === 'catalogo') paintCatalog();
@@ -498,6 +527,7 @@
   safe(initNav, 'nav');
   safe(initHome, 'home');
   safe(initPromo, 'promo');
+  safe(initAsk, 'ask');
   safe(initCatalog, 'catalog');
   safe(initCart, 'cart');
   safe(initWa, 'wa');

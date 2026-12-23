@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261211d">
+<link rel="stylesheet" href="styles.css?v=20261223a">
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
@@ -106,7 +106,11 @@
 <section class="view" id="v-catalogo" data-view="catalogo" hidden>
   <div class="wrap pad">
     <div class="vbar" id="vbar"></div>
-    <div class="notice" id="repNotice" hidden><b>Catálogo de repuestos en preparación.</b> Lo estamos armando con el equipo de repuestos. Por ahora ves productos de ejemplo; para un repuesto puntual, consultanos por WhatsApp.</div>
+    <div class="reptop">
+      <h1 class="reptitle" id="repHead" hidden>Repuestos para el service de tu vehículo</h1>
+      <div class="reptabs" id="repTabs" role="tablist" aria-label="Categorías de repuestos" hidden></div>
+      <div class="repcards" id="repCards" hidden></div>
+    </div>
     <div class="cat-layout">
       <aside class="filters" id="filters" aria-label="Filtros">
         <div class="filters-head"><h2>Filtros</h2><button class="link" type="button" id="fClear">Limpiar</button></div>
@@ -123,7 +127,7 @@
           </div>
         </div>
         <div class="grid" id="resGrid"></div>
-        <p class="sample">Productos, precios y stock de ejemplo para el prototipo.</p>
+        <p class="sample" id="repSample" hidden>Precios de lista y stock según el último informe de repuestos. Antes de cerrar te confirmamos compatibilidad y disponibilidad por WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -142,6 +146,53 @@
   </div>
 </section>
 
+<!-- ============ SUCURSALES Y CONSULTA (inicio y repuestos) ============ -->
+<section class="where" id="where">
+  <div class="wrap">
+    <div class="where-head">
+      <h2>Estamos donde<br><span>nos necesitás.</span></h2>
+      <p>Desde nuestra casa central en Río Grande y la sucursal de Ushuaia atendemos consultas de repuestos de toda la isla, y enviamos al continente.</p>
+    </div>
+    <div class="where-grid">
+      <img class="where-img" src="assets/banner/taller-frenos.webp?v=20261223" alt="" loading="lazy">
+      <div class="where-side">
+        <span class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Sucursales</span>
+        <div class="branches">
+          <div class="branch"><h3>Río Grande</h3><p>Casa central. Retiro en el mostrador de posventa.</p><button class="btn-line" type="button" data-wa="rg">Consultar en Río Grande</button></div>
+          <div class="branch"><h3>Ushuaia</h3><p>Sucursal. Retiro en el mostrador de posventa.</p><button class="btn-line" type="button" data-wa="ush">Consultar en Ushuaia</button></div>
+        </div>
+        <div class="ship">
+          <span class="kicker light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a1.5 1.5 0 1 0 0-.01M17 19a1.5 1.5 0 1 0 0-.01"/></svg>Envíos</span>
+          <h3>¿Necesitás repuestos en el continente?</h3>
+          <p>Consultanos por las opciones de envío para tu localidad. El costo se cotiza aparte.</p>
+          <button class="btn-ship" type="button" data-wa="envio">Consultar envíos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="askpart" id="askpart">
+  <div class="wrap">
+    <div class="askpart-copy">
+      <h2>¿Buscás un repuesto para tu vehículo?</h2>
+      <p>Contanos qué necesitás y nuestro equipo de repuestos te ayuda a encontrarlo.</p>
+    </div>
+    <form class="askform" id="askForm" novalidate>
+      <div class="f2"><label>Marca, modelo y versión (*)<input id="aModel" required placeholder="Ej. Ford Ranger XLT 3.2 4x4" autocomplete="off"></label>
+        <label>Año<select id="aYear"><option value="">Elegí el año</option></select></label></div>
+      <label>¿Qué repuesto necesitás? (*)<input id="aPart" required placeholder="Ej. pastillas de freno delanteras" autocomplete="off"></label>
+      <div class="f2"><label>Patente<input id="aPlate" placeholder="Ej. AB123CD" autocomplete="off"></label>
+        <label>VIN / Número de chasis<input id="aVin" placeholder="17 caracteres" maxlength="17" autocomplete="off"></label></div>
+      <div class="f2"><label>Nombre y apellido (*)<input id="aName" required placeholder="Tu nombre" autocomplete="name"></label>
+        <label>Sucursal<select id="aBranch"><option>Río Grande</option><option>Ushuaia</option><option>Envío al continente</option></select></label></div>
+      <p class="aerr" id="aErr" role="alert" hidden>Completá los campos marcados con (*).</p>
+      <button class="btn-navy wide" type="submit">Enviar consulta por WhatsApp</button>
+      <small>Se abre WhatsApp con tu consulta armada. Un asesor de repuestos te responde a la brevedad.</small>
+    </form>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
@@ -154,7 +205,7 @@
       <div><h3>Preguntas frecuentes</h3><ul><li><a href="#inicio">Cómo comprar</a></li><li><a href="#inicio">Envíos al continente</a></li></ul></div>
       <div><h3>Más de Sevillano</h3><ul><li><a href="#inicio">Institucional</a></li><li><a href="#inicio">Términos, condiciones de uso y política de privacidad</a></li></ul></div>
     </div>
-    <div class="foot-base">© 2026 Ford Sevillano Repuestos · Prototipo de diseño</div>
+    <div class="foot-base">© 2026 Automotores Tierra del Fuego S.A. · Ford Sevillano Repuestos</div>
   </div>
 </footer>
 
@@ -174,6 +225,7 @@
 </div>
 
 <script src="data/accesorios.js?v=20261211b" defer></script>
-<script src="main.js?v=20261211e" defer></script>
+<script src="data/repuestos.js?v=20261223a" defer></script>
+<script src="main.js?v=20261223a" defer></script>
 </body>
 </html>
