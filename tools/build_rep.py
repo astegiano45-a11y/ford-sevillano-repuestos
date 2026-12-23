@@ -48,7 +48,10 @@ DESC = {
 }
 # Foto ilustrativa: foto oficial de otra pieza del mismo tipo (sin IA). Primer patrón que coincide.
 ILUS = [
- (r'AISLA|SOPORTE|TOPE|CAZOL|AJUSTADOR|TRAVESA', None),
+ (r'AJUSTADOR|TRAVESA', None),
+ (r'AISLA|SOPORTE|TOPE|CAZOL', 'ia:tope'),
+ (r'ESPIRAL', 'ia:espiral'),
+ (r'LIQ', 'ia:liquido'),
  (r'FILTRO CAJA|F/ACEITE TRAN', None),
  (r'FILTRO.*ACEITE|FILT.*ACEIT|ELEMENTO.*ACEITE', 'JS1-6744-AA'),
  (r'FILTRO.*AIRE|ELEMENTO.*AIRE', '7C3Z-9601-A'),
