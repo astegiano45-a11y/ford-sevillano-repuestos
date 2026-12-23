@@ -1,7 +1,7 @@
 # Arma data/repuestos.js desde tools/repuestos-service.txt
 # (código|descripción|categoría|stock Río Grande|stock Ushuaia|precio cliente), extraído en solo lectura
 # de la planilla "STOCK REPUESTOS ATDF" (Autologica). Nunca incluye el costo.
-import json, re, sys
+import json, os, re, sys
 src, out = sys.argv[1], sys.argv[2]
 CAT = {'Lub': 'Lubricación', 'Dis': 'Distribución', 'Sus': 'Suspensión', 'Fre': 'Frenos', 'Bat': 'Baterías'}
 WORDS = {
@@ -54,5 +54,8 @@ for i, line in enumerate(l for l in open(src, encoding='utf-8') if l.strip()):
     items.append({'id': 2001 + i, 'code': show(code), 'raw': code, 'name': nice(d), 'make': 'Ford original' if ford else 'Repuesto',
                   'cat': cat, 'fits': 'Consultá la compatibilidad con tu vehículo', 'models': ['*'], 'price': int(price),
                   'rg': int(rg), 'ush': int(ush), 'desc': DESC[cat]})
+    foto = 'assets/rep/p/' + show(code) + '.webp'
+    if os.path.exists(foto):
+        items[-1]['img'] = foto  # foto oficial de tiendaford.ar, cruzada por código exacto
 open(out, 'w', encoding='utf-8').write('/* Generado por tools/build_rep.py. No editar a mano. */\nwindow.REPUESTOS = ' + json.dumps(items, ensure_ascii=False) + ';\n')
 print(len(items), 'repuestos')
