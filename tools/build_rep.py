@@ -49,7 +49,7 @@ DESC = {
 # Foto ilustrativa: foto oficial de otra pieza del mismo tipo (sin IA). Primer patrón que coincide.
 ILUS = [
  (r'AISLA|SOPORTE|TOPE|CAZOL|AJUSTADOR|TRAVESA', None),
- (r'FILTRO CAJA', None),
+ (r'FILTRO CAJA|F/ACEITE TRAN', None),
  (r'FILTRO.*ACEITE|FILT.*ACEIT|ELEMENTO.*ACEITE', 'JS1-6744-AA'),
  (r'FILTRO.*AIRE|ELEMENTO.*AIRE', '7C3Z-9601-A'),
  (r'HABIT|POLEN|POLEM|CABINA|ANTIP', 'CN1Z-19N619-A'),
@@ -66,6 +66,12 @@ ILUS = [
  (r'GUIA', '1778291'),
  (r'CADENA', 'BK3Z-6268-A'),
  (r'TENSOR|RODILL', '3M5Q-6A228-AE'),
+ (r'KIT DISTRIB', 'GN1Z-6268-D'),
+ # Sin foto oficial del tipo: imagen hecha con IA (sin marca), aprobada por franco el 23/12/2026
+ (r'BATER', 'ia:bateria'),
+ (r'ZAPAT', 'ia:zapatas'),
+ (r'TRANSM|CAJA|DIFEREN|HIPOID|75W|80W|MERCON|C/AUTO|ADITIVO|1 ?LT?\b', 'ia:aceite-botella'),
+ (r'ACEITE|LUBRIC', 'ia:aceite-bidon'),
 ]
 def ilus(d):
     for pat, ref in ILUS:
@@ -84,7 +90,8 @@ for i, line in enumerate(l for l in open(src, encoding='utf-8') if l.strip()):
     if os.path.exists(foto):
         items[-1]['img'] = foto  # foto oficial de tiendaford.ar, cruzada por código exacto
     elif ilus(d):
-        items[-1]['img'] = 'assets/rep/p/' + ilus(d) + '.webp'
+        ref = ilus(d)
+        items[-1]['img'] = 'assets/rep/ia/' + ref[3:] + '.webp' if ref.startswith('ia:') else 'assets/rep/p/' + ref + '.webp'
         items[-1]['flag'] = 'ilustrativa'
 open(out, 'w', encoding='utf-8').write('/* Generado por tools/build_rep.py. No editar a mano. */\nwindow.REPUESTOS = ' + json.dumps(items, ensure_ascii=False) + ';\n')
 print(len(items), 'repuestos')
